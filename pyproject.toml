@@ -48,7 +48,7 @@ funding = "https://github.com/sponsors/attakei"
 
 [dependency-groups]
 dev = [
-    "doc8>=2.0.0",
+    "rstcheck>=6.3.1",
     "ruff>=0.14.14",
     "sphinx-autobuild>=2024.10.3",
     "ty>=0.0.14",
@@ -71,5 +71,15 @@ test = [
 requires = ["uv_build>=0.9.17,<0.10.0"]
 build-backend = "uv_build"
 
-[tool.doc8]
-max-line-length = 119
+[tool.rstcheck]
+ignore_directives = [
+    "grid",
+    "tab-set",
+    "tab-set-code",
+]
+ignore_messages = [
+    "Duplicate implicit",
+]
+ignore_roles = [
+    "rst:dir",
+]
