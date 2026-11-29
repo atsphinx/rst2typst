@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 # to Typst.
 MITEX_VERSION = "0.2.7"
 
+
 class Writer(BaseWriter):
     supported = ("typst",)
 
