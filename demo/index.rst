@@ -166,11 +166,11 @@ To see all rules, check document [#]_ and test cases. [#]_
 | Numbered list | .. code:: rst                  | .. code:: typst              |
 |               |                                |                              |
 |               |    #. Item A                   |    + Iem A                   |
-|               |  #. Item B                     |  + Item B                    |
-|               |  #. Item C                     |  + Item C                    |
+|               |    #. Item B                   |    + Item B                  |
+|               |    #. Item C                   |    + Item C                  |
 +---------------+--------------------------------+------------------------------+
 | Field list    | .. code:: rst                  | .. code:: typst              |
 |               |                                |                              |
 |               |    :User: Takei                |    / User: Takei             |
-|               |  :Account: attakei             |  / Account: attakei          |
+|               |    :Account: attakei           |    / Account: attakei        |
 +---------------+--------------------------------+------------------------------+
