@@ -714,7 +714,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "docutils", specifier = ">=0.21.2" },
+    { name = "docutils", specifier = ">=0.21.2,<0.22" },
     { name = "platformdirs", specifier = ">=4.9.6" },
     { name = "typst", marker = "extra == 'pdf'", specifier = ">=0.14.8" },
 ]

@@ -26,7 +26,7 @@ classifiers = [
     "Topic :: Utilities",
 ]
 dependencies = [
-    "docutils>=0.21.2",
+    "docutils>=0.21.2,<0.22",
     "platformdirs>=4.9.6",
 ]
 
