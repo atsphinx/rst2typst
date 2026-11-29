@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: aquaproj/aqua-installer@ea518c135a02fc11ff8024364510c181a5c6b342 # v4.0.3
         with:
-          aqua_version: v2.43.1
+          aqua_version: v2.66.1
       - name: 'Configure dependencies'
         run: |
           task --yes setup-dev
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: aquaproj/aqua-installer@ea518c135a02fc11ff8024364510c181a5c6b342 # v4.0.3
         with:
-          aqua_version: v2.43.1
+          aqua_version: v2.66.1
           aqua_opts: '' # Install typst in this phase.
       - name: 'Stand by python-version'
         run: |
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: aquaproj/aqua-installer@ea518c135a02fc11ff8024364510c181a5c6b342 # v4.0.3
         with:
-          aqua_version: v2.43.1
+          aqua_version: v2.66.1
           aqua_opts: '' # Install typst in this phase.
       - name: 'Try to work build'
         run: |
