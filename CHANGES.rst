@@ -1,3 +1,21 @@
+v0.6.1
+======
+
+:Date: 2026-11-30 (Asia/Tokyo)
+
+Fixes
+-----
+
+* Do not inject list indent into content of literal block in lists. [ `#25`_ ]
+* Restrict ``docutils`` version to ``<0.22``, because newer version does not work yet.
+
+Others
+------
+
+* Change linter for reST files from ``doc8`` to ``rstcheck``.
+
+.. _#25: https://github.com/atsphinx/rst2typst/pull/25
+
 v0.6.0
 ======
 
