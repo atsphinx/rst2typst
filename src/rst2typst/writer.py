@@ -133,6 +133,14 @@ class HanglingIndent(list[str]):
         return self.prefix == self.indent
 
 
+# Ends an embedded code expression in markup, such as "#link(...)[...]".
+# Without it, text that directly follows the expression continues it: a
+# following ".name" is parsed as a field access, "(...)" as a function call,
+# and "[...]" as a further content argument. Typst consumes the semicolon,
+# so it does not appear in the output.
+END_EMBEDDED_CODE = ";"
+
+
 def escape(text: str) -> str:
     """Escape special characters in Typst."""
     ANY_ESCAPE_TARGET = ["#", "$", "*", "<", ">", "\\", "_", "`", "~", "[", "]"]
@@ -663,7 +671,7 @@ class TypstTranslator(nodes.NodeVisitor):
         self.body.append("#mi(`")
 
     def depart_math(self, node: nodes.math):
-        self.body.append("`)")
+        self.body.append(f"`){END_EMBEDDED_CODE}")
 
     def visit_reference(self, node: nodes.reference):
         # TODO: Currently, it doesn't support internal reference.
@@ -677,7 +685,11 @@ class TypstTranslator(nodes.NodeVisitor):
         self.body.append("[")
 
     def depart_reference(self, node: nodes.reference):
-        self.body.append("]")
+        if "refuri" in node or "refid" in node:
+            # visit_reference() opened a "#link(...)[" expression
+            self.body.append(f"]{END_EMBEDDED_CODE}")
+        else:
+            self.body.append("]")
 
     def visit_target(self, node: nodes.target):
         # Handle internal hyperlink targets
@@ -866,13 +878,13 @@ class TypstTranslator(nodes.NodeVisitor):
         self.body.append("#sub[")
 
     def depart_subscript(self, node: nodes.subscript):
-        self.body.append("]")
+        self.body.append(f"]{END_EMBEDDED_CODE}")
 
     def visit_superscript(self, node: nodes.superscript):
         self.body.append("#super[")
 
     def depart_superscript(self, node: nodes.superscript):
-        self.body.append("]")
+        self.body.append(f"]{END_EMBEDDED_CODE}")
 
     # NOTE: At this time, we have intentionally taken no action for this node. Adjustments will be necessary as needed.
     def visit_title_reference(self, node: nodes.title_reference):

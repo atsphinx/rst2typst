@@ -1,1 +1,1 @@
-This is a #link("https://www.python.org/")[Python DOT ORG] reference.
+This is a #link("https://www.python.org/")[Python DOT ORG]; reference.

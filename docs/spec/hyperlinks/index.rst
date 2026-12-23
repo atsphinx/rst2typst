@@ -68,6 +68,21 @@ Anonymous hyperlink targets use double underscores and are matched to references
    .. literalinclude:: anonymous.typ.txt
       :language: typst
 
+Text directly after a hyperlink
+-------------------------------
+
+A link is a ``#link(...)[...]`` expression, which text directly after it would continue
+(``.something`` as a field access, ``(...)`` as a function call).
+A semicolon ends the expression; Typst does not output it.
+
+.. tab-set-code::
+
+   .. literalinclude:: followed-by-text.rst.txt
+      :language: rst
+
+   .. literalinclude:: followed-by-text.typ.txt
+      :language: typst
+
 References
 ==========
 
