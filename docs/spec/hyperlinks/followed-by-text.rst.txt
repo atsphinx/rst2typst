@@ -1,0 +1,3 @@
+`stuff <https://example.com/stuff>`_.something is a dotted path.
+
+See `the manual <https://example.com>`_\ (chapter 2).
